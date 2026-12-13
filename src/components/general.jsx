@@ -1,62 +1,52 @@
 import { useState } from "react"
+import "../styles/general.css"
 
-const formData = [
-  { name: "name", type: "text" },
-  { name: "email", type: "email" },
-  { name: "phone number", type: "tel" },
-]
-
-export function InputP(){
+export function InputP() {
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [phoneNumber, setPhoneNumber] = useState("")
   const [displayForm, setDisplayForm] = useState(true)
-  const [personalDetails, setPersonalDetails] = useState([])
 
-  function showForm() {
-    setDisplayForm(true)
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault()
-    const values = Array.from(new FormData(event.currentTarget).entries(), ([name, value]) => ({
-      name,
-      value,
-    }))
-    setPersonalDetails(values)
-    setDisplayForm(false)
-  }
-
-  const savedValues = Object.fromEntries(
-    personalDetails.map(({ name, value }) => [name, value]),
+  return displayForm ? (
+    <fieldset className="general-field">
+      <legend>Personal Details</legend>
+      <label className="form-field">
+        Name
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+      </label>
+      <label className="form-field">
+        Email
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </label>
+      <label className="form-field">
+        Phone number
+        <input
+          type="tel"
+          value={phoneNumber}
+          onChange={(e) => setPhoneNumber(e.target.value)}
+        />
+      </label>
+      <button type="button" onClick={() => setDisplayForm(false)}>
+        Save
+      </button>
+    </fieldset>
+  ) : (
+    <fieldset className="general-field">
+      <legend>Personal Details</legend>
+      <p>Name: {name}</p>
+      <p>Email: {email}</p>
+      <p>Phone number: {phoneNumber}</p>
+      <button type="button" onClick={() => setDisplayForm(true)}>
+        Edit
+      </button>
+    </fieldset>
   )
-
-  return (
-    displayForm ? (
-      <form onSubmit={handleSubmit}>
-        <fieldset className="general-field">
-          <legend>Personal Details</legend>
-          {formData.map((x) => (
-            <label key={x.name} className="form-field">
-              {x.name}
-              <input
-                type={x.type}
-                name={x.name}
-                defaultValue={savedValues[x.name] ?? ""}
-              />
-            </label>
-          ))}
-          <button type="submit">Submit</button>
-        </fieldset>
-      </form>
-    ) : (
-      <fieldset className="general-field">
-        <legend>Personal Details</legend>
-        {personalDetails.map(({ name, value }) => (
-          <p key={name}>
-            {name}: {value}
-          </p>
-        ))}
-        <button type="button" onClick={showForm}>Edit</button>
-      </fieldset>
-    )
-  )
-
 }
